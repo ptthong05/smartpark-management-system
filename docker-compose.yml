@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    container_name: smart-parking-web
+    ports:
+      - "3001:3000"
+    env_file:
+      - .env
+    environment:
+      - WATCHPACK_POLLING=true
+    volumes:
+      - ./src:/app/src
+      - ./public:/app/public
